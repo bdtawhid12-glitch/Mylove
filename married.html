@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe8ef"><title>Our Forever ❤️</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="hearts" aria-hidden="true"></div>
+<main class="card marriage-card">
+<p class="eyebrow">A new chapter begins…</p>
+<div class="heart">💍</div>
+<p class="to">Anika Tasnim, my love</p>
+<h1>Let’s get married, babe! ❤️</h1>
+<p class="message">I don't just want a beautiful moment with you. I want a beautiful lifetime. I want to build a home with you, laugh with you, grow with you, and choose you every single day.</p>
+<h2>Forever sounds perfect with you. 💗</h2>
+<p class="signature">Your future husband (hopefully 😉),<br><strong>Nabil</strong></p>
+<div class="heart">💐</div>
+<small>Here's to us, and to forever. ✨</small>
+</main>
+<script>
+const holder=document.querySelector(".hearts");
+for(let i=0;i<22;i++){const h=document.createElement("span");h.className="floating-heart";h.textContent=["❤️","💕","💗","💖"][i%4];h.style.left=(i*4.5)+"vw";h.style.fontSize=(18+(i%4)*5)+"px";h.style.animationDuration=(5+(i%4))+"s";holder.appendChild(h);}
+</script>
+</body></html>

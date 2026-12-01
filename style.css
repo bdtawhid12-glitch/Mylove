@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 15px;background:linear-gradient(135deg,#ffe8ef,#fff4f7,#fbdce8);color:#633447;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+.card{z-index:1;width:min(100%,650px);padding:46px 34px;text-align:center;border:1px solid white;border-radius:28px;background:#ffffffdc;box-shadow:0 22px 70px #9b416026;animation:arrive .8s ease both}
+.eyebrow{color:#bd6687;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700}.heart{font-size:3rem;margin:20px 0 8px;animation:pulse 1.5s infinite}.to{color:#a45172}
+h1,h2{font-family:'Playfair Display',serif;color:#8f365b}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15}h2{font-size:clamp(1.35rem,4vw,1.8rem)}.message{max-width:490px;margin:20px auto;line-height:1.85;color:#765263}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0 10px}button{border:0;border-radius:999px;padding:14px 23px;font:700 .95rem 'DM Sans',sans-serif;cursor:pointer;transition:transform .2s}button:hover{transform:translateY(-3px)}button:focus-visible{outline:3px solid #6e3150;outline-offset:4px}.yes{color:white;background:linear-gradient(135deg,#e85c8b,#c63c72);box-shadow:0 8px 20px #e85c8b55}.no{color:#9b5270;background:#fbe8ef;position:relative;touch-action:manipulation}
+#response{min-height:28px;margin:18px 0;color:#a13e68;font-weight:700;line-height:1.6}.signature{margin-top:28px;line-height:1.8;color:#8e536b}.signature strong{font:700 1.25rem 'Playfair Display',serif;color:#963c62}small{color:#c18ba0}.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.floating-heart{position:absolute;bottom:-40px;opacity:.55;animation:floatUp linear forwards}@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}@keyframes pulse{50%{transform:scale(1.15)}}@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.card{padding:36px 21px}button{width:100%}}
+
+/* Birthday password opening screen */
+.lock-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#ffe5ee,#fff5f8 55%,#f8dce8)}
+.lock-card{width:min(100%,440px);padding:38px 28px;text-align:center;border:1px solid #fff;border-radius:26px;background:#ffffffed;box-shadow:0 22px 70px #9b41602b}
+.lock-heart{font-size:3rem;margin-bottom:10px}.lock-kicker{color:#bd6687;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;font-weight:700}
+.lock-title{font:600 clamp(2rem,7vw,2.7rem) 'Playfair Display',serif;color:#8f365b;margin:12px 0}
+.lock-copy{color:#765263;line-height:1.7;margin:0 auto 22px}
+#unlockForm{display:grid;gap:12px}
+#birthdayCode{width:100%;padding:15px 16px;border:1px solid #efc4d4;border-radius:14px;background:#fffafd;color:#763d57;text-align:center;font:700 1.15rem 'DM Sans',sans-serif;letter-spacing:.2em;outline:none}
+#birthdayCode:focus{border-color:#d85b8a;box-shadow:0 0 0 3px #f8d8e5}
+.unlock-button{width:100%;color:#fff;background:linear-gradient(135deg,#e85c8b,#c63c72);box-shadow:0 8px 20px #e85c8b44}
+.lock-error{min-height:22px;color:#bd315f;font-size:.9rem;font-weight:600;margin:12px 0 4px}
+.lock-hint{color:#c18ba0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lock-screen.hidden{display:none}
