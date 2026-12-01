@@ -2,57 +2,49 @@
 document.addEventListener("DOMContentLoaded", () => {
   const CORRECT_PASSWORD = "20040207";
 
-  const passwordForm = document.getElementById("passwordForm");
-  const passwordInput = document.getElementById("passwordInput");
-  const passwordError = document.getElementById("passwordError");
-  const passwordPage = document.getElementById("passwordPage");
-  const proposalPage = document.getElementById("proposalPage");
+  const unlockForm = document.getElementById("unlockForm");
+  const birthdayCode = document.getElementById("birthdayCode");
+  const lockScreen = document.getElementById("lockScreen");
+  const lockError = document.getElementById("lockError");
 
-  // Password protection
-  if (passwordForm) {
-    passwordForm.addEventListener("submit", (event) => {
-      event.preventDefault();
+  // Unlock the proposal
+  unlockForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-      if (passwordInput.value.trim() === CORRECT_PASSWORD) {
-        passwordPage.hidden = true;
-        proposalPage.hidden = false;
-        passwordError.textContent = "";
-      } else {
-        passwordError.textContent =
-          "Wrong password! Try again, babe ❤️";
-      }
-    });
-  }
-
-  const yesButton = document.getElementById("yesButton");
-  const noButton = document.getElementById("noButton");
-
-  // Make NO button escape when clicked
-  if (noButton) {
-    function moveNoButton(event) {
-      event.preventDefault();
-
-      const maxX = window.innerWidth - noButton.offsetWidth - 20;
-      const maxY = window.innerHeight - noButton.offsetHeight - 20;
-
-      noButton.style.position = "fixed";
-      noButton.style.left =
-        Math.max(10, Math.random() * maxX) + "px";
-      noButton.style.top =
-        Math.max(10, Math.random() * maxY) + "px";
+    if (birthdayCode.value.trim() === CORRECT_PASSWORD) {
+      lockScreen.style.display = "none";
+      lockError.textContent = "";
+    } else {
+      lockError.textContent = "Wrong birthday! Try again, my love ❤️";
     }
+  });
 
-    noButton.addEventListener("click", moveNoButton);
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const response = document.getElementById("response");
 
-    noButton.addEventListener("touchstart", moveNoButton, {
-      passive: false
-    });
+  // NO button runs away
+  function moveNoButton(event) {
+    event.preventDefault();
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left =
+      Math.max(10, Math.random() * maxX) + "px";
+    noBtn.style.top =
+      Math.max(10, Math.random() * maxY) + "px";
   }
 
-  // YES button opens the marriage page
-  if (yesButton) {
-    yesButton.addEventListener("click", () => {
-      window.location.href = "married.html";
-    });
-  }
+  noBtn.addEventListener("click", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton, {
+    passive: false
+  });
+
+  // YES button
+  yesBtn.addEventListener("click", () => {
+    window.location.href = "married.html";
+  });
 });
+
