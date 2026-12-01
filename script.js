@@ -1,50 +1,41 @@
+alert("Proposal website JavaScript loaded! ❤️");
 
-document.addEventListener("DOMContentLoaded", () => {
-  const CORRECT_PASSWORD = "20040207";
+document.addEventListener("DOMContentLoaded", function () {
 
-  const unlockForm = document.getElementById("unlockForm");
-  const birthdayCode = document.getElementById("birthdayCode");
-  const lockScreen = document.getElementById("lockScreen");
-  const lockError = document.getElementById("lockError");
+  const form = document.getElementById("unlockForm");
+  const password = document.getElementById("birthdayCode");
+  const lock = document.getElementById("lockScreen");
+  const error = document.getElementById("lockError");
 
-  // Unlock the proposal
-  unlockForm.addEventListener("submit", (event) => {
+  if (!form || !password || !lock || !error) {
+    alert("Error: HTML elements not found!");
+    return;
+  }
+
+  form.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    if (birthdayCode.value.trim() === CORRECT_PASSWORD) {
-      lockScreen.style.display = "none";
-      lockError.textContent = "";
+    if (password.value.trim() === "20040207") {
+      lock.style.display = "none";
+      alert("Welcome, Anika! ❤️");
     } else {
-      lockError.textContent = "Wrong birthday! Try again, my love ❤️";
+      error.textContent = "Wrong password! Try again ❤️";
     }
   });
 
-  const yesBtn = document.getElementById("yesBtn");
-  const noBtn = document.getElementById("noBtn");
-  const response = document.getElementById("response");
+  const yes = document.getElementById("yesBtn");
+  const no = document.getElementById("noBtn");
 
-  // NO button runs away
-  function moveNoButton(event) {
-    event.preventDefault();
-
-    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
-
-    noBtn.style.position = "fixed";
-    noBtn.style.left =
-      Math.max(10, Math.random() * maxX) + "px";
-    noBtn.style.top =
-      Math.max(10, Math.random() * maxY) + "px";
-  }
-
-  noBtn.addEventListener("click", moveNoButton);
-  noBtn.addEventListener("touchstart", moveNoButton, {
-    passive: false
-  });
-
-  // YES button
-  yesBtn.addEventListener("click", () => {
+  yes.addEventListener("click", function() {
     window.location.href = "married.html";
   });
-});
 
+  no.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    no.style.position = "fixed";
+    no.style.left = Math.random() * (window.innerWidth - no.offsetWidth) + "px";
+    no.style.top = Math.random() * (window.innerHeight - no.offsetHeight) + "px";
+  });
+
+});
